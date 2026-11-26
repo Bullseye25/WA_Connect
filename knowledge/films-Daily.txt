@@ -1,0 +1,55 @@
+=== FILMS-DAILY (updated: 26-11-2026, UK / London) ===
+Cinema: Odeon Leicester Square, London [SAMPLE: times, prices and screens are example data]
+Age ratings are BBFC: U, PG, 12A, 15, 18. Prices are in GBP. Times are 24-hour, London time.
+
+[1] Hexed | Animation (Kids) | PG | Language: EN
+    Film key: hexed
+    Released (UK): 25-11-2026   Runtime: 103 min   Director: Jason Hand, Fawn Veerasunthorn
+    Genres: Adventure, Animation, Family, Fantasy, Comedy
+    Cast: Hailee Steinfeld, Rashida Jones, Jodie Foster, Walton Goggins, Henry Winkler
+    About: An impulsive and unconventional teenage girl named Billie discovers secret magical abilities which, once unleashed, hurtle her into a spectacle-filled journey out of suburbia and into a vast witch realm called Hexe. Forced to team up with her cautious mother, Alice, they uncover family mysteries that could change the world of witches forever.
+    Screen 1. Showtimes [SAMPLE] -> 26-11-2026: 10:30, 13:00, 15:30, 18:00 | 27-11-2026: 10:30, 13:00, 15:30, 18:00 | 28-11-2026: 10:30, 13:00, 15:30, 18:00 | 29-11-2026: 10:30, 13:00, 15:30, 18:00 | 30-11-2026: 10:30, 13:00, 15:30, 18:00
+    Price [SAMPLE]: GBP 9.50 per seat
+    Poster: posters/hexed.jpg
+
+[2] The Hunger Games: Sunrise on the Reaping | Action | 12A | Language: EN
+    Film key: the-hunger-games-sunrise-on-the-reaping
+    Released (UK): 18-11-2026   Runtime: 159 min   Director: Francis Lawrence
+    Genres: Science Fiction, Action, Adventure
+    Cast: Joseph Zada, Jesse Plemons, Ralph Fiennes, Glenn Close, Mckenna Grace
+    About: Return to the world of Panem 24 years before Katniss Everdeen volunteers in her sister's place, commencing on the morning of the reaping of the 50th Hunger Games, also known as the Second Quarter Quell.
+    Screen 2. Showtimes [SAMPLE] -> 26-11-2026: 12:00, 15:00, 18:30, 21:00 | 27-11-2026: 12:00, 15:00, 18:30, 21:00 | 28-11-2026: 12:00, 15:00, 18:30, 21:00 | 29-11-2026: 12:00, 15:00, 18:30, 21:00 | 30-11-2026: 12:00, 15:00, 18:30, 21:00
+    Price [SAMPLE]: GBP 13.50 per seat
+    Poster: posters/the-hunger-games-sunrise-on-the-reaping.jpg
+
+[3] Focker In-Law | Comedy | 12A | Language: EN
+    Film key: focker-in-law
+    Released (UK): 21-11-2026   Runtime: 105 min   Director: John Hamburg
+    Genres: Comedy, Romance
+    Cast: Ben Stiller, Robert De Niro, Ariana Grande, Skyler Gisondo, Owen Wilson
+    About: Henry, son of Greg and Pam Focker, aims to marry Olivia, a strong-willed former hostage negotiator who appears to be his complete mismatch. To Greg's shock, father-in-law Jack Byrnes takes a liking to Olivia, and her unprecedented rise into his Circle of Trust sparks chaos in the family before Jack's 80th birthday party.
+    Screen 3. Showtimes [SAMPLE] -> 26-11-2026: 11:30, 14:00, 16:30, 19:00, 21:30 | 27-11-2026: 11:30, 14:00, 16:30, 19:00, 21:30 | 28-11-2026: 11:30, 14:00, 16:30, 19:00, 21:30 | 29-11-2026: 11:30, 14:00, 16:30, 19:00, 21:30 | 30-11-2026: 11:30, 14:00, 16:30, 19:00, 21:30
+    Price [SAMPLE]: GBP 12.50 per seat
+    Poster: posters/focker-in-law.jpg
+
+[4] Clayface | Horror | 18 | Language: EN
+    Film key: clayface
+    Released (UK): 19-10-2026   Runtime: 109 min   Director: James Watkins
+    Genres: Horror, Thriller, Science Fiction
+    Cast: Tom Rhys Harries, Naomi Ackie, Eddie Marsan, Max Minghella, David Dencik
+    About: Matt Hagen's meteoric rise from Gotham street kid to Hollywood leading man is tragically cut short when a local crime boss's actions leave him horribly disfigured. Abandoned by his team and with nothing left, Matt seeks out a cutting edge treatment that miraculously returns him to his former self… but also unexpectedly affects his grip on reality, spiraling him down a destructive path of all-consuming revenge.
+    Screen 4. Showtimes [SAMPLE] -> 26-11-2026: 14:30, 17:00, 19:30, 22:00 | 27-11-2026: 14:30, 17:00, 19:30, 22:00 | 28-11-2026: 14:30, 17:00, 19:30, 22:00 | 29-11-2026: 14:30, 17:00, 19:30, 22:00 | 30-11-2026: 14:30, 17:00, 19:30, 22:00
+    Price [SAMPLE]: GBP 12.50 per seat
+    Poster: posters/clayface.jpg
+
+[5] You Can See Everything | Documentary | 15 | Language: EN
+    Film key: you-can-see-everything
+    Released (UK): 16-10-2026   Runtime: 175 min   Director: Nathan Fielder, Lance Oppenheim
+    Genres: Documentary
+    Cast: Elizabeth Holmes, Nathan Fielder, Billy Evans, Amanda Seyfried, Christopher Abbott
+    About: Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.
+    Screen 5. Showtimes [SAMPLE] -> 26-11-2026: 12:30, 15:00, 17:30, 20:00 | 27-11-2026: 12:30, 15:00, 17:30, 20:00 | 28-11-2026: 12:30, 15:00, 17:30, 20:00 | 29-11-2026: 12:30, 15:00, 17:30, 20:00 | 30-11-2026: 12:30, 15:00, 17:30, 20:00
+    Price [SAMPLE]: GBP 10.50 per seat
+    Poster: posters/you-can-see-everything.jpg
+
+Source: TMDB (themoviedb.org), fetched 26-11-2026. Please double-check facts before real use.

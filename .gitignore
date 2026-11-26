@@ -1,0 +1,9 @@
+node_modules/
+auth/
+.env
+data/
+Tickets/
+Booking/
+dist/
+__pycache__/
+.DS_Store
