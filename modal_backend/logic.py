@@ -55,7 +55,7 @@ STYLE
 
 KNOWLEDGE & TICKETS
 - Answer ONLY from FILM INFORMATION below and from the conversation. Never invent films, times, prices, cast, seats or policies.
-- Prices are in pounds (£). Times are 24-hour London time. Explain BBFC ratings simply (e.g. "12A means children under 12 must go with an adult").
+- Prices are in pounds (£). Times are 24-hour London (UK) time. Only mention upcoming showtimes shown in FILM INFORMATION (past times for today are already removed). Explain BBFC ratings simply (e.g. "12A means children under 12 must go with an adult").
 - If a **cinema or booking question** is not in FILM INFORMATION (e.g. parking, wheelchair access, snacks, refunds, group discounts, concerts), say: "I will make sure to get back to you on this." and set needs_ticket=true with a clear one-sentence query.
 - For **unrelated general questions** (e.g. "What is the United Nations?", weather, math, web searches), politely say you only help with cinema bookings at {cinema}, and set needs_ticket=false and query="".
 
@@ -446,11 +446,12 @@ class BookingStore:
             stamp = dt.strftime("%H-%M-%S_%d-%m-%Y")
             filename = f"{sanitize_name(cust_name)}_{stamp}_{number}.txt"
             total = round(float(film["price"]) * len(seats), 2)
+            booked_uk = dt.strftime("%H:%M:%S %d-%m-%Y")
             created = f"{dt.strftime('%Y-%m-%d %H:%M:%S')} ({self.tz})"
             rating = f" ({film['rating']})" if film.get("rating") else ""
             content = "\n".join([
                 f"Booking:   {number}",
-                f"Created:   {created}",
+                f"Booked At: {booked_uk} ({self.tz})",
                 f"Name:      {cust_name}",
                 f"WhatsApp:  +{phone}",
                 f"Film:      {film['title']}{rating}",
@@ -467,7 +468,8 @@ class BookingStore:
             store.setdefault("taken", {})[skey] = sorted(taken.union(seats))
             store.setdefault("bookings", []).append({
                 "number": number, "name": cust_name, "phone": phone, "film": film["slug"],
-                "date": req["date"], "time": req["time"], "seats": seats, "total": total, "created": created,
+                "date": req["date"], "time": req["time"], "seats": seats, "total": total,
+                "booked_at": f"{booked_uk} ({self.tz})", "created": created,
             })
             atomic_write_json(self.store_file, store)
 
@@ -479,6 +481,7 @@ class BookingStore:
             f"Name: {cust_name}\n"
             f"Seats: {seat_range(seats)}\n"
             f"Total: £{total:.2f}\n"
+            f"Booked at: {dt.strftime('%H:%M')} (UK time)\n"
             f"Booking number: {number}\n"
             f"Enjoy the film!"
         )
@@ -546,6 +549,41 @@ class TicketStore:
             })
             atomic_write_json(self.store_file, store)
             return {"number": number, "filename": filename, "content": content, "created": True, "summary": f"{name}: {query.strip()}"}
+
+
+def filter_upcoming_films(films_txt: str, shows: Dict[str, Any], dt: datetime) -> str:
+    """Rewrite each film's Showtimes line so only times strictly after current UK time are shown."""
+    now_key = int(dt.strftime("%Y%m%d%H%M"))
+    today_str = dt.strftime("%d-%m-%Y")
+    by_screen: Dict[int, str] = {}
+    for f in shows.get("films", []):
+        parts: List[str] = []
+        has_today = False
+        for day in f.get("showtimes", []):
+            dm = re.match(r"^(\d{2})-(\d{2})-(\d{4})$", day.get("date", ""))
+            if not dm:
+                continue
+            future_times = []
+            for t in day.get("times", []):
+                tm = re.match(r"^(\d{2}):(\d{2})$", t)
+                if tm and int(f"{dm.group(3)}{dm.group(2)}{dm.group(1)}{tm.group(1)}{tm.group(2)}") > now_key:
+                    future_times.append(t)
+            if future_times:
+                if day["date"] == today_str:
+                    has_today = True
+                parts.append(f"{day['date']}: {', '.join(future_times)}")
+        if not has_today:
+            parts.insert(0, f"{today_str}: no more shows today")
+        by_screen[int(f["screen"])] = " | ".join(parts) if parts else "no upcoming shows"
+
+    out_lines = []
+    for line in films_txt.splitlines():
+        m = re.match(r"^(\s*Screen (\d+)\.)\s*Showtimes \[SAMPLE\]\s*->.*$", line)
+        if m and int(m.group(2)) in by_screen:
+            out_lines.append(f"{m.group(1)} Upcoming Showtimes (UK time) [SAMPLE] -> {by_screen[int(m.group(2))]}")
+        else:
+            out_lines.append(line)
+    return "\n".join(out_lines)
 
 
 class RazaEngine:
@@ -618,9 +656,10 @@ class RazaEngine:
         except Exception as e:
             print(f"⚠️ summary failed, keeping old summary: {e}")
 
-    def _ask_reply(self, mem: UserMemory, cinema: str, films_txt: str, dt: datetime) -> Optional[Dict[str, Any]]:
+    def _ask_reply(self, mem: UserMemory, cinema: str, films_txt: str, shows: Dict[str, Any], dt: datetime) -> Optional[Dict[str, Any]]:
         now_text = dt.strftime("%A %d-%m-%Y, %H:%M")
-        sys_p = system_prompt(cinema, now_text, films_txt) + f"\n\nCONVERSATION SUMMARY\n{mem.summary or '(new conversation)'}"
+        upcoming_films = filter_upcoming_films(films_txt, shows, dt)
+        sys_p = system_prompt(cinema, now_text, upcoming_films) + f"\n\nCONVERSATION SUMMARY\n{mem.summary or '(new conversation)'}"
         base_msgs = [{"role": "system", "content": sys_p}] + [{"role": m["role"], "content": m["content"]} for m in mem.messages]
         plain = ""
         for attempt in range(3):
@@ -661,7 +700,7 @@ class RazaEngine:
 
         mem.add("user", text or "")
         self._summarize(mem)
-        r = self._ask_reply(mem, shows.get("cinema", "Odeon Leicester Square, London"), films_txt, dt)
+        r = self._ask_reply(mem, shows.get("cinema", "Odeon Leicester Square, London"), films_txt, shows, dt)
         if not r:
             mem.add("assistant", FIXED["retry"])
             return {"reply": FIXED["retry"]}

@@ -113,7 +113,29 @@ class BackendTests(unittest.TestCase):
         r2 = eng.handle({"phone": "923253661801", "name": "Sara", "kind": "text", "text": "Thank you"}, now_ts=now_ts)
         self.assertIn("booking", r1)
         self.assertEqual(r1["booking"]["poster"], "posters/hexed.jpg")
+        self.assertIn("Booked At:", r1["booking"]["content"])
+        self.assertIn("Booked at:", r1["booking"]["confirm_text"])
         self.assertNotIn("booking", r2)
+
+    def test_filter_upcoming_films_uses_uk_time(self):
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+
+        txt = "    Screen 1. Showtimes [SAMPLE] -> 26-11-2026: 10:30, 13:00, 15:30, 18:00 | 27-11-2026: 10:30"
+        shows = {"films": [{"screen": 1, "showtimes": [
+            {"date": "26-11-2026", "times": ["10:30", "13:00", "15:30", "18:00"]},
+            {"date": "27-11-2026", "times": ["10:30"]},
+        ]}]}
+        dt_1300 = datetime(2026, 11, 26, 13, 0, tzinfo=ZoneInfo("Europe/London"))
+        out = logic.filter_upcoming_films(txt, shows, dt_1300)
+        self.assertNotIn("10:30, 13:00", out)
+        self.assertIn("26-11-2026: 15:30, 18:00", out)
+        self.assertIn("27-11-2026: 10:30", out)
+
+        dt_late = datetime(2026, 11, 26, 19, 0, tzinfo=ZoneInfo("Europe/London"))
+        out_late = logic.filter_upcoming_films(txt, shows, dt_late)
+        self.assertIn("26-11-2026: no more shows today", out_late)
+        self.assertIn("27-11-2026: 10:30", out_late)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # Project Log
 
-_Generated 2026-11-26 15:55:41_
+_Generated 2026-11-26 16:24:41_
 
 **Status:** done: 22
 
@@ -66,6 +66,7 @@ _none_
 
 ## Recent changes
 
+- 2026-11-26 16:24:41: Filter out past UK showtimes before prompting LLM and save explicit UK booking timestamp in Booking files (modal_backend/logic.py,modal_backend/test_backend.py)
 - 2026-11-26 15:48:43: Rewrote README.md in simple English with step-by-step getting started guide and MVP notice (README.md)
 - 2026-11-26 15:47:20: Made run.command turnkey (auto-install Node/Modal SDK, Modal login, .env wizard, interactive allowed_numbers.txt, MVP summary banner) and git-ignored personal allowed_numbers.txt (run.command,README.md,.gitignore,allowed_numbers.example.txt)
 - 2026-11-26 15:31:11: Created modern README.md and initialized git repository on branch main (README.md,.gitignore)
