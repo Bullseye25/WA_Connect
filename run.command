@@ -108,7 +108,7 @@ fi
 CURRENT_NUMS=$(grep -v '^[[:space:]]*#' allowed_numbers.txt | tr -cd '0-9\n' | grep -E '.{7,}' | tr '\n' ' ')
 if [ -z "$CURRENT_NUMS" ]; then
   echo "📱 No allowed WhatsApp numbers configured yet."
-  read -r -p "   Enter phone number(s) with country code (e.g. 923253661801, space/comma separated): " RAW_NUMS
+  read -r -p "   Enter phone number(s) with country code (e.g. 447700900123, space/comma separated): " RAW_NUMS
   [ -z "$RAW_NUMS" ] && pause_exit "❌ At least one phone number is required."
   python3 - "$RAW_NUMS" <<'EOF'
 import re, sys

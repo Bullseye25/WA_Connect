@@ -69,7 +69,7 @@ The program will guide you through everything automatically:
 1. **Installs Tools:** If Node.js or Modal is missing, it installs them for you.
 2. **Modal Login:** If you are not logged in to Modal, a browser window opens. Log in to connect your Modal account.
 3. **Groq API Key:** Paste your GroqCloud API key when asked. (You can also paste a second backup key, or press Enter to skip.)
-4. **Phone Numbers:** Type the WhatsApp phone number(s) the bot should answer, with the country code (for example `923253661801`). You can add more numbers later in `allowed_numbers.txt`.
+4. **Phone Numbers:** Type the WhatsApp phone number(s) the bot should answer, with the country code (for example `447700900123`). You can add more numbers later in `allowed_numbers.txt`.
 5. **Cloud Setup:** It uploads the film list and posters to your Modal account and starts the server.
 
 ### Step 4: Connect Your WhatsApp (First Time Only)
