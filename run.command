@@ -118,28 +118,6 @@ open("allowed_numbers.txt", "w").write(header + "\n".join(nums) + "\n")
 EOF
 else
   echo "📱 Allowed WhatsApp number(s): $CURRENT_NUMS"
-  read -r -p "   Press Enter to keep, or type 'a' to add more / 'r' to replace: " NUM_CHOICE
-  case "$NUM_CHOICE" in
-    [aA])
-      read -r -p "   Enter number(s) to add (with country code): " MORE_NUMS
-      python3 - "$MORE_NUMS" <<'EOF'
-import re, sys
-nums = [re.sub(r"\D", "", x) for x in re.split(r"[\s,]+", sys.argv[1]) if len(re.sub(r"\D", "", x)) >= 7]
-if nums:
-    with open("allowed_numbers.txt", "a") as f:
-        f.write("\n".join(nums) + "\n")
-EOF
-      ;;
-    [rR])
-      read -r -p "   Enter new number(s) (with country code): " NEW_NUMS
-      python3 - "$NEW_NUMS" <<'EOF'
-import re, sys
-nums = [re.sub(r"\D", "", x) for x in re.split(r"[\s,]+", sys.argv[1]) if len(re.sub(r"\D", "", x)) >= 7]
-header = "# Add one WhatsApp phone number per line (with country code).\n# Lines starting with # are ignored. Changes apply immediately (no restart needed).\n"
-open("allowed_numbers.txt", "w").write(header + "\n".join(nums) + "\n")
-EOF
-      ;;
-  esac
 fi
 echo "💡 Tip: You can always add or remove numbers anytime in allowed_numbers.txt (no restart needed)."
 echo
@@ -177,11 +155,11 @@ fi
 
 # 8. WhatsApp session prompt & launch
 if [ -d auth ] && [ -n "$(ls -A auth 2>/dev/null)" ]; then
-  read -r -p "📱 WhatsApp is already linked. Connect a new number (discard old session & show new QR)? [y/N]: " RELINK
+  read -r -p "📱 Use current connected WhatsApp number for AI assistance, or connect a new number? [Enter = keep current / n = new number]: " RELINK
   case "$RELINK" in
-    [yY]|[yY][eE][sS])
+    [nN]|[nN][eE][wW]|[yY]|[yY][eE][sS])
       rm -rf auth
-      echo "🗑️  Old WhatsApp session removed. A new QR code will appear shortly."
+      echo "🗑️  Old WhatsApp session cleared. A new QR code will appear shortly."
       ;;
   esac
 fi

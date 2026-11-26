@@ -36,10 +36,14 @@ async function handleForUser(sock: ReturnType<typeof makeWASocket>, inc: Incomin
     let mime: string | undefined;
 
     if (inc.kind === 'audio' || inc.kind === 'image') {
-      console.log(`${inc.kind === 'audio' ? '🎙️' : '🖼️'} ${inc.kind} from ${inc.name} (+${inc.phone}), sending to Modal...`);
+      console.log(`${inc.kind === 'audio' ? '🎙️' : '🖼️'} ${inc.kind} from ${inc.name} (+${inc.phone}), downloading...`);
       const buf = (await downloadMediaMessage(inc.raw, 'buffer', {}, { logger, reuploadRequest: sock.updateMediaMessage })) as Buffer;
+      console.log(`   downloaded ${buf.length} bytes, sending to Modal...`);
       media_base64 = buf.toString('base64');
-      mime = inc.kind === 'audio' ? 'audio/ogg' : 'image/jpeg';
+      const rawMime = inc.kind === 'audio'
+        ? (inc.raw?.message?.audioMessage?.mimetype ?? 'audio/ogg')
+        : (inc.raw?.message?.imageMessage?.mimetype ?? 'image/jpeg');
+      mime = String(rawMime).split(';')[0].trim();
     } else if (inc.kind === 'text') {
       console.log(`📩 ${inc.name} (+${inc.phone}): ${inc.text.slice(0, 120)}`);
     }
@@ -128,7 +132,14 @@ async function start() {
           if (pn) key.remoteJidAlt = pn;
         }
         const inc = toIncoming(m, (p) => allowList.has(p));
-        if (!inc) continue;
+        if (!inc) {
+          const jid = key?.remoteJid ?? '';
+          const alt = key?.remoteJidAlt ?? '';
+          if (!key?.fromMe && allowList.list().some((n) => jid.includes(n) || alt.includes(n))) {
+            console.log('⏭️  ignored message from allowed number:', Object.keys(m.message ?? {}));
+          }
+          continue;
+        }
         if (seen.has(inc.id)) continue;
         seen.add(inc.id);
         if (seen.size > 500) seen.delete(seen.values().next().value as string);
