@@ -2,10 +2,7 @@
 
 # 🎬 WA_Connect — Raza-AI
 
-**Multi-User WhatsApp Film-Booking & Support Assistant powered by Modal.com & GroqCloud**
-
-> [!NOTE]
-> **MVP Notice:** This project is an **MVP** demonstrating how a WhatsApp CRM tool for film-ticket booking works. All showtimes, GBP (`£`) prices, and generated booking tickets (`Booking/*.txt`) are **dummy/simulated data** — no real cinema tickets are purchased.
+**A WhatsApp film-booking assistant powered by Modal.com and GroqCloud**
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
@@ -15,101 +12,115 @@
 
 </div>
 
----
-
-## ✨ Features
-
-- **☁️ Cloud-Offloaded AI (`Modal.com`)**: Runs all LLM, speech-to-text, vision, memory, seat-picking, booking, and ticket logic on a tiny **CPU-only** Modal container (`0.25 vCPU`, `256 MiB`, no GPU).
-- **⚡ Zero Cold-Starts While Running, \$0 When Closed**: The Mac bridge pings `GET /health` every 2 minutes while `run.command` is open (`scaledown_window=300`). Close the terminal and Modal scales to `0` containers automatically.
-- **🔁 Dual GroqCloud Key Failover**: Automatically switches from `GROQ_API_KEY` to `GROQ_API_KEY_2` on `429` rate limits, `401`/`403`, or `5xx` errors with per-key cooldowns.
-- **👥 Non-Blocking Multi-User Concurrency**: Per-user queues (`Map<phone, Promise>`) process different users in parallel while keeping each user's messages in strict order. Isolated `memory/<phone>.json` + `fcntl.flock` seat/ticket locks prevent double-booking.
-- **📋 Hot-Reload Allow-List (`allowed_numbers.txt`)**: Add or remove WhatsApp numbers (one per line, `#` comments supported) with **no restart required**.
-- **🧠 Two-Call Rolling Memory**: Summarizes conversation context (`openai/gpt-oss-20b`) before generating polite **B1 English** JSON replies (`openai/gpt-oss-120b`), keeping the last 15 messages per user.
-- **🎙️ Voice Notes & 🖼️ Images**:
-  - English voice notes transcribed via `whisper-large-v3-turbo`; non-English voice notes politely ask for English.
-  - Images analyzed via `qwen/qwen3.8-27b`.
-- **🎟️ Smart Seat Picker & Poster Attachments**: Picks adjacent centre seats (e.g. `E-9 to E-12`), attaches the booked film's poster image to the WhatsApp confirmation, saves local mirrors in `Booking/` & `Tickets/`, and triggers macOS desktop notifications.
-- **🗄️ ProjectDB**: Built-in SQLite development tracker (`ProjectDB/projectdb.py`) logging tasks, bugs, changes, and `ProjectDB/PROJECT_LOG.md`.
+> [!NOTE]
+> **MVP Notice:** This project is an **MVP (demo)**. It shows how a WhatsApp CRM tool for booking film tickets works. All showtimes, prices (`£`), and booking tickets (`Booking/*.txt`) are **fake/example data**. No real cinema tickets are bought.
 
 ---
 
-## 🏗️ Architecture
+## ✨ What This Project Does
+
+- **Answers Only Selected People:** Reads `allowed_numbers.txt` and replies only to the phone numbers in that file. You can add or remove numbers at any time without restarting.
+- **Speaks Simple B1 English:** Uses short, clear, polite sentences as **Raza-AI**.
+- **Remembers the Chat:** Keeps the last 15 messages and makes a short summary of older messages for each user.
+- **Understands Voice Notes and Photos:**
+  - English voice notes are turned into text. If a voice note is not in English, the bot politely asks the user to send it in English.
+  - Photos are described and answered.
+- **Books Seats (Demo):** Picks seats next to each other (for example `E-9 to E-12`), sends the film poster with the booking details, and saves a `.txt` file in `Booking/`.
+- **Creates Support Tickets:** If the bot does not know the answer to a cinema question, it says *"I will make sure to get back to you on this"* and saves a ticket in `Tickets/`.
+- **Runs in the Cloud (Modal.com):** All AI calls and heavy work run on a small CPU server on Modal.com. When you close the terminal window, Modal turns off after about 5 minutes so you pay **\$0**.
+- **Backup API Key:** If your first GroqCloud API key stops working or hits a limit, the bot switches to your second key automatically.
+
+---
+
+## 🏗️ How It Works
 
 ```mermaid
 flowchart LR
-  WA["WhatsApp Users<br/>(allowed_numbers.txt)"] <-->|WebSocket| MAC["Mac Bridge (run.command)<br/>Baileys + Per-User Queues"]
-  MAC -->|"HTTPS POST /handle<br/>+ GET /health every 2m"| MOD["Modal.com FastAPI<br/>(0.25 CPU, 256MB, No GPU)"]
-  MOD -->|"Key 1 -> Key 2 failover"| GROQ["GroqCloud API<br/>(Summary, Reply, Whisper, Vision)"]
-  MOD <--> VOL[("Modal Volume<br/>memory/, bookings, tickets, films")]
-  MOD -->|"reply, poster, booking/ticket"| MAC
-  MAC -->|"Local Booking/ Tickets/ + osascript"| NOTIF["macOS Notification"]
+  WA["WhatsApp Users<br/>(allowed_numbers.txt)"] <-->|Chat| MAC["Your Mac (run.command)<br/>WhatsApp Bridge"]
+  MAC -->|"Sends message + keeps Modal awake"| MOD["Modal.com Server<br/>(Small CPU, No GPU)"]
+  MOD -->|"Key 1 -> Key 2 backup"| GROQ["GroqCloud API<br/>(Chat, Voice, Image)"]
+  MOD <--> VOL[("Modal Storage<br/>Memory, Bookings, Tickets, Films")]
+  MOD -->|"Reply, Poster, Booking/Ticket"| MAC
+  MAC -->|"Saves files + Mac alert"| NOTIF["Booking/ Tickets/ & Notification"]
 ```
 
 ---
 
-## 🚀 Quick Start
+## 🚀 Step-by-Step Guide to Get Started
 
-### 1. Prerequisites
-- **macOS** with **Python 3.9+** (Node.js and the Modal SDK are installed automatically by `run.command` if missing)
-- A free **Modal.com** account and **GroqCloud API key(s)** from [console.groq.com](https://console.groq.com)
+Follow these simple steps on your **Mac**:
 
-### 2. Launch (Zero-Config Setup)
-Clone the repo and double-click **`run.command`** (or run `./run.command` in Terminal).
+### Step 1: Get Your Free Accounts and Keys
+1. Create a free account at **[Modal.com](https://modal.com)**.
+2. Create a free API key at **[GroqCloud (console.groq.com)](https://console.groq.com)**.
+   - *(Optional)* Create a second Groq key as a backup.
 
-On launch, `run.command` automatically handles everything:
-1. Displays the **MVP summary** of how Raza-AI assists customers.
-2. Installs **Node.js** (`~/.local/node`) and the **Modal SDK** (`.venv`) if not already installed.
-3. Logs into your **Modal.com** account (`modal token new`) if needed.
-4. Creates `.env` from `.env.example` and asks for your **GroqCloud API key(s)** if missing.
-5. Asks for the **WhatsApp phone number(s)** (`allowed_numbers.txt`) the AI should respond to (you can add more anytime without restarting).
-6. Creates `wa-connect-secrets` & `wa-connect-data` Volume on your Modal.com account, uploads `knowledge/`, and deploys `modal_backend/app.py`.
-7. Prompts whether to keep your existing WhatsApp session or discard `auth/` for a **new QR code**, then starts the bot with `caffeinate -i`.
-
----
-
-## 📁 Project Structure
-
-```text
-WA_Connect/
-├── run.command              # One-click macOS setup, Modal deploy & WhatsApp launcher
-├── allowed_numbers.txt      # Hot-reloading phone number allow-list
-├── src/                     # Lean TypeScript WhatsApp bridge
-│   ├── index.ts             # Baileys socket, per-user queues, keep-alive, notifications
-│   ├── filter.ts            # 1:1 & media-type filtering + LID resolution
-│   ├── allowlist.ts         # mtime-cached allowed_numbers.txt loader
-│   ├── modalClient.ts       # Typed client for Modal /handle & /health
-│   ├── notify.ts            # macOS osascript notification helper
-│   └── config.ts            # Environment & path configuration
-├── modal_backend/           # Serverless Python backend on Modal.com
-│   ├── app.py               # Modal FastAPI app, Volume & Secret bindings
-│   ├── logic.py             # Dual-key Groq client, memory, seat picker, bookings, tickets
-│   └── test_backend.py      # Backend unit tests
-├── knowledge/               # UK film catalog, showtimes.json & TMDB posters
-├── scripts/                 # fetch_posters.py (TMDB UK film & poster fetcher)
-├── ProjectDB/               # SQLite task/bug tracker & auto-generated PROJECT_LOG.md
-└── tests/                   # TypeScript bridge unit tests
+### Step 2: Download This Project
+Open **Terminal** on your Mac and run:
+```bash
+git clone https://github.com/Bullseye25/WA_Connect.git
+cd WA_Connect
 ```
 
+### Step 3: Start the Program
+Double-click **`run.command`** in Finder (or run `./run.command` in Terminal).
+
+The program will guide you through everything automatically:
+1. **Installs Tools:** If Node.js or Modal is missing, it installs them for you.
+2. **Modal Login:** If you are not logged in to Modal, a browser window opens. Log in to connect your Modal account.
+3. **Groq API Key:** Paste your GroqCloud API key when asked. (You can also paste a second backup key, or press Enter to skip.)
+4. **Phone Numbers:** Type the WhatsApp phone number(s) the bot should answer, with the country code (for example `923253661801`). You can add more numbers later in `allowed_numbers.txt`.
+5. **Cloud Setup:** It uploads the film list and posters to your Modal account and starts the server.
+
+### Step 4: Connect Your WhatsApp (First Time Only)
+1. A **QR code** will appear in the Terminal window.
+2. Open **WhatsApp** on your phone.
+3. Go to **Settings → Linked Devices → Link a Device**.
+4. Scan the QR code on your screen.
+
+> If you open `run.command` again later, it will ask if you want to keep your WhatsApp or scan a new QR code for a different number.
+
+### Step 5: Test the Bot
+Send a WhatsApp message from one of the numbers in `allowed_numbers.txt`:
+- *"Hi, who are you?"* → Raza-AI introduces itself.
+- *"What films are showing today?"* → Lists the 5 sample UK films.
+- *"Can I see the poster of Hexed?"* → Sends the poster image.
+- *"I want to book Hexed"* → Asks for the time, your name, and number of seats, then sends your booking details with the film poster.
+- *"Do you have free parking?"* → Creates a support ticket in `Tickets/` and shows a Mac notification.
+
+### Step 6: Stop the Program
+Close the Terminal window (or press `Ctrl + C`). The bot stops, and your Modal.com server sleeps after 5 minutes.
+
 ---
 
-## 🧪 Running Tests
+## 📁 Important Files and Folders
+
+| File / Folder | What It Is For |
+|---|---|
+| `run.command` | Double-click this file to set up and start the bot. |
+| `allowed_numbers.txt` | Put one phone number per line here. Changes work right away. |
+| `knowledge/films-Daily.txt` | List of films, times, and prices (`SAMPLE` data). |
+| `knowledge/posters/` | Poster images for each film. |
+| `Booking/` | Saved booking `.txt` files (created when a booking finishes). |
+| `Tickets/` | Saved support ticket `.txt` files (for unanswered cinema questions). |
+| `modal_backend/` | Python code that runs on Modal.com. |
+| `src/` | TypeScript code that connects WhatsApp on your Mac. |
+| `ProjectDB/` | Small SQLite database that tracks project tasks and bug fixes. |
+
+---
+
+## 🧪 Run Tests (For Developers)
 
 ```bash
-# TypeScript typecheck & bridge tests
 npm run typecheck
 npm test
-
-# Modal backend unit tests (no Modal/Groq network calls required)
 python3 -m unittest modal_backend/test_backend.py
-
-# ProjectDB tracker tests
 python3 ProjectDB/tests_pdb.py
 ```
 
 ---
 
-## ⚠️ Important Notes
+## ⚠️ Important Rules
 
-- **Simulated Bookings:** Seat bookings (`Booking/*.txt`) are simulated for CRM/demo purposes—no real cinema tickets are purchased. Showtimes and GBP (`£`) prices in `knowledge/films-Daily.txt` are `SAMPLE` data.
-- **WhatsApp ToS:** Baileys uses the unofficial WhatsApp Web protocol. Keep `allowed_numbers.txt` limited to trusted numbers.
-- **Secrets:** `.env`, `auth/`, `data/`, `Booking/`, and `Tickets/` are git-ignored. Never commit API keys or session credentials.
+- **Unofficial WhatsApp Tool:** This project uses Baileys (like WhatsApp Web), which is not an official Meta API. Only use it with trusted numbers in `allowed_numbers.txt`.
+- **Keep Secrets Private:** Never share or upload `.env` or the `auth/` folder. They contain your API keys and WhatsApp login.
