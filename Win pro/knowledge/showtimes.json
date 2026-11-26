@@ -1,0 +1,290 @@
+{
+  "cinema": "Odeon Leicester Square, London",
+  "films": [
+    {
+      "slug": "hexed",
+      "title": "Hexed",
+      "rating": "PG",
+      "screen": 1,
+      "price": 9.5,
+      "cinema": "Odeon Leicester Square, London",
+      "poster": "posters/hexed.jpg",
+      "showtimes": [
+        {
+          "date": "26-11-2026",
+          "times": [
+            "10:30",
+            "13:00",
+            "15:30",
+            "18:00"
+          ]
+        },
+        {
+          "date": "27-11-2026",
+          "times": [
+            "10:30",
+            "13:00",
+            "15:30",
+            "18:00"
+          ]
+        },
+        {
+          "date": "28-11-2026",
+          "times": [
+            "10:30",
+            "13:00",
+            "15:30",
+            "18:00"
+          ]
+        },
+        {
+          "date": "29-11-2026",
+          "times": [
+            "10:30",
+            "13:00",
+            "15:30",
+            "18:00"
+          ]
+        },
+        {
+          "date": "30-11-2026",
+          "times": [
+            "10:30",
+            "13:00",
+            "15:30",
+            "18:00"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "the-hunger-games-sunrise-on-the-reaping",
+      "title": "The Hunger Games: Sunrise on the Reaping",
+      "rating": "12A",
+      "screen": 2,
+      "price": 13.5,
+      "cinema": "Odeon Leicester Square, London",
+      "poster": "posters/the-hunger-games-sunrise-on-the-reaping.jpg",
+      "showtimes": [
+        {
+          "date": "26-11-2026",
+          "times": [
+            "12:00",
+            "15:00",
+            "18:30",
+            "21:00"
+          ]
+        },
+        {
+          "date": "27-11-2026",
+          "times": [
+            "12:00",
+            "15:00",
+            "18:30",
+            "21:00"
+          ]
+        },
+        {
+          "date": "28-11-2026",
+          "times": [
+            "12:00",
+            "15:00",
+            "18:30",
+            "21:00"
+          ]
+        },
+        {
+          "date": "29-11-2026",
+          "times": [
+            "12:00",
+            "15:00",
+            "18:30",
+            "21:00"
+          ]
+        },
+        {
+          "date": "30-11-2026",
+          "times": [
+            "12:00",
+            "15:00",
+            "18:30",
+            "21:00"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "focker-in-law",
+      "title": "Focker In-Law",
+      "rating": "12A",
+      "screen": 3,
+      "price": 12.5,
+      "cinema": "Odeon Leicester Square, London",
+      "poster": "posters/focker-in-law.jpg",
+      "showtimes": [
+        {
+          "date": "26-11-2026",
+          "times": [
+            "11:30",
+            "14:00",
+            "16:30",
+            "19:00",
+            "21:30"
+          ]
+        },
+        {
+          "date": "27-11-2026",
+          "times": [
+            "11:30",
+            "14:00",
+            "16:30",
+            "19:00",
+            "21:30"
+          ]
+        },
+        {
+          "date": "28-11-2026",
+          "times": [
+            "11:30",
+            "14:00",
+            "16:30",
+            "19:00",
+            "21:30"
+          ]
+        },
+        {
+          "date": "29-11-2026",
+          "times": [
+            "11:30",
+            "14:00",
+            "16:30",
+            "19:00",
+            "21:30"
+          ]
+        },
+        {
+          "date": "30-11-2026",
+          "times": [
+            "11:30",
+            "14:00",
+            "16:30",
+            "19:00",
+            "21:30"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "clayface",
+      "title": "Clayface",
+      "rating": "18",
+      "screen": 4,
+      "price": 12.5,
+      "cinema": "Odeon Leicester Square, London",
+      "poster": "posters/clayface.jpg",
+      "showtimes": [
+        {
+          "date": "26-11-2026",
+          "times": [
+            "14:30",
+            "17:00",
+            "19:30",
+            "22:00"
+          ]
+        },
+        {
+          "date": "27-11-2026",
+          "times": [
+            "14:30",
+            "17:00",
+            "19:30",
+            "22:00"
+          ]
+        },
+        {
+          "date": "28-11-2026",
+          "times": [
+            "14:30",
+            "17:00",
+            "19:30",
+            "22:00"
+          ]
+        },
+        {
+          "date": "29-11-2026",
+          "times": [
+            "14:30",
+            "17:00",
+            "19:30",
+            "22:00"
+          ]
+        },
+        {
+          "date": "30-11-2026",
+          "times": [
+            "14:30",
+            "17:00",
+            "19:30",
+            "22:00"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "you-can-see-everything",
+      "title": "You Can See Everything",
+      "rating": "15",
+      "screen": 5,
+      "price": 10.5,
+      "cinema": "Odeon Leicester Square, London",
+      "poster": "posters/you-can-see-everything.jpg",
+      "showtimes": [
+        {
+          "date": "26-11-2026",
+          "times": [
+            "12:30",
+            "15:00",
+            "17:30",
+            "20:00"
+          ]
+        },
+        {
+          "date": "27-11-2026",
+          "times": [
+            "12:30",
+            "15:00",
+            "17:30",
+            "20:00"
+          ]
+        },
+        {
+          "date": "28-11-2026",
+          "times": [
+            "12:30",
+            "15:00",
+            "17:30",
+            "20:00"
+          ]
+        },
+        {
+          "date": "29-11-2026",
+          "times": [
+            "12:30",
+            "15:00",
+            "17:30",
+            "20:00"
+          ]
+        },
+        {
+          "date": "30-11-2026",
+          "times": [
+            "12:30",
+            "15:00",
+            "17:30",
+            "20:00"
+          ]
+        }
+      ]
+    }
+  ]
+}

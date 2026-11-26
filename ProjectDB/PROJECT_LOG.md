@@ -1,8 +1,8 @@
 # Project Log
 
-_Generated 2026-11-26 18:03:56_
+_Generated 2026-11-26 18:30:34_
 
-**Status:** done: 22
+**Status:** done: 23
 
 ## Open items
 
@@ -32,6 +32,7 @@ _none_
 - #20 [feature] **Lean Mac bridge with per-user parallel queues & keep-alive** (done, whatsapp) 
 - #21 [task] **Cleanup old local AI code & verify Modal live deployment** (done, infra) 
 - #22 [feature] **Turnkey run.command onboarding + MVP banner** (done, infra) 
+- #23 [feature] **Windows version in Win pro/ (run.bat, run.ps1, Windows notifications)** (done, infra) 
 
 ## Bugs and fixes
 
@@ -66,6 +67,7 @@ _none_
 
 ## Recent changes
 
+- 2026-11-26 18:30:34: Created self-contained Windows edition in Win pro/ with run.bat/run.ps1 auto-setup, PowerShell notifications, and Windows Baileys profile (Win pro/*)
 - 2026-11-26 18:03:55: Removed extra 1.5-3s sleep on replies, tightened booking step 1 prompt, and added reset/new chat memory command (src/index.ts,modal_backend/logic.py)
 - 2026-11-26 16:38:37: Simplified run.command prompt (keep current vs new WhatsApp number) and added voice/ignored-message diagnostic logging in bridge (run.command,src/index.ts)
 - 2026-11-26 16:24:41: Filter out past UK showtimes before prompting LLM and save explicit UK booking timestamp in Booking files (modal_backend/logic.py,modal_backend/test_backend.py)
