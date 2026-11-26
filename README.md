@@ -20,7 +20,7 @@
 ## ✨ What This Project Does
 
 - **Answers Only Selected People:** Reads `allowed_numbers.txt` and replies only to the phone numbers in that file. You can add or remove numbers at any time without restarting.
-- **Speaks Simple B1 English:** Uses short, clear, polite sentences as **Raza-AI**.
+- **Speaks Clear, Simple English:** Uses short, clear, polite sentences as **Raza-AI**.
 - **Remembers the Chat:** Keeps the last 15 messages and makes a short summary of older messages for each user.
 - **Understands Voice Notes and Photos:**
   - English voice notes are turned into text. If a voice note is not in English, the bot politely asks the user to send it in English.

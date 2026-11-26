@@ -36,7 +36,7 @@ cat <<'BANNER'
 ======================================================================
   How Raza-AI assists your customers:
    • Links to your WhatsApp and replies only to numbers in allowed_numbers.txt
-   • Answers in polite B1 English using GroqCloud (hosted on Modal.com)
+   • Answers in polite, simple English using GroqCloud (hosted on Modal.com)
    • Remembers the last 15 messages + a rolling conversation summary
    • Understands English voice notes (Whisper) & images (Vision)
    • Sends film details & posters on request, picks adjacent seats, and
