@@ -1,6 +1,6 @@
 # Project Log
 
-_Generated 2026-11-26 11:43:20_
+_Generated 2026-11-26 15:31:12_
 
 **Status:** done: 21
 
@@ -65,6 +65,7 @@ _none_
 
 ## Recent changes
 
+- 2026-11-26 15:31:11: Created modern README.md and initialized git repository on branch main (README.md,.gitignore)
 - 2026-11-26 11:43:19: Prompt in run.command to discard old WhatsApp auth and show a new QR code (run.command)
 - 2026-11-26 11:31:22: Attach film poster image to booking confirmation message and verify all 5 posters (modal_backend/logic.py,src/modalClient.ts,src/index.ts,modal_backend/test_backend.py,tests/basics.test.ts)
 - 2026-11-26 11:30:12: Migrated AI/Groq/memory/booking/tickets to Modal.com (CPU-only 0.25 vCPU, Volume, dual Groq key failover), added allowed_numbers.txt, per-user parallel queues, and keep-alive (modal_backend/*,src/*,allowed_numbers.txt,run.command,README.md)
