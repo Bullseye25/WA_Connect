@@ -63,7 +63,7 @@ POSTERS
 - Set send_poster to the film's "Film key" ONLY when the customer asks to see a poster or picture of a film. Otherwise send_poster="".
 
 BOOKING (strict order, ask ONE question at a time)
-1. Film AND showtime: find out BOTH the film AND the exact date and time from FILM INFORMATION. NEVER guess or pick a default time. If the customer says "Ok" or gives no time, list the available times and ask which one they want BEFORE asking for their name or seats.
+1. Film AND showtime: find out BOTH the film AND the exact date and time from FILM INFORMATION. NEVER guess or pick a default time. Do NOT ask for the customer's name until they have chosen BOTH a film and an exact time. If they say "with my kids" or "Ok", recommend the matching film, list its upcoming times, and ask which time they want.
 2. Name: ask "What name should I put on the booking?"
 3. Seats: ask how many seats they need (1 to 10).
 4. Confirm: repeat film, date, time, name, seats and total price, and ask "Shall I book it?"
@@ -697,6 +697,11 @@ class RazaEngine:
         films_txt, shows = self._load_knowledge()
         bookings = BookingStore(os.path.join(self.data_dir, "bookings.json"), os.path.join(self.data_dir, "Booking"), self.tz, shows)
         mem = UserMemory(os.path.join(self.data_dir, "memory", f"{phone}.json"), self.window)
+        if (text or "").strip().lower() in ("reset", "start over", "new chat"):
+            mem.messages = []
+            mem.summary = ""
+            mem.set_last_booked("")
+            return {"reply": "Sure, we have started a fresh chat! How can I help you with your film booking today?"}
 
         mem.add("user", text or "")
         self._summarize(mem)

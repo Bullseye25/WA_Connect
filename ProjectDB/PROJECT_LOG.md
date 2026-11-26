@@ -1,6 +1,6 @@
 # Project Log
 
-_Generated 2026-11-26 16:38:37_
+_Generated 2026-11-26 18:03:56_
 
 **Status:** done: 22
 
@@ -66,6 +66,7 @@ _none_
 
 ## Recent changes
 
+- 2026-11-26 18:03:55: Removed extra 1.5-3s sleep on replies, tightened booking step 1 prompt, and added reset/new chat memory command (src/index.ts,modal_backend/logic.py)
 - 2026-11-26 16:38:37: Simplified run.command prompt (keep current vs new WhatsApp number) and added voice/ignored-message diagnostic logging in bridge (run.command,src/index.ts)
 - 2026-11-26 16:24:41: Filter out past UK showtimes before prompting LLM and save explicit UK booking timestamp in Booking files (modal_backend/logic.py,modal_backend/test_backend.py)
 - 2026-11-26 15:48:43: Rewrote README.md in simple English with step-by-step getting started guide and MVP notice (README.md)

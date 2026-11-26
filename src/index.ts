@@ -50,7 +50,6 @@ async function handleForUser(sock: ReturnType<typeof makeWASocket>, inc: Incomin
 
     const res = await modal.handle({ phone: inc.phone, name: inc.name, kind: inc.kind, text: inc.text, media_base64, mime });
 
-    await sleep(rand(1500, 3000));
     await sock.sendMessage(inc.jid, { text: res.reply });
     await sock.sendPresenceUpdate('paused', inc.jid).catch(() => {});
     console.log(`📤 Raza-AI -> +${inc.phone}: ${res.reply.replace(/\n/g, ' ').slice(0, 120)}`);
