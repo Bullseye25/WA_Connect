@@ -1,3 +1,0 @@
-# Add one WhatsApp phone number per line (with country code, e.g. 923253661801).
-# Lines starting with # are ignored. Changes take effect immediately (no restart needed).
-923253661801

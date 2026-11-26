@@ -1,8 +1,8 @@
 # Project Log
 
-_Generated 2026-11-26 15:31:12_
+_Generated 2026-11-26 15:47:21_
 
-**Status:** done: 21
+**Status:** done: 22
 
 ## Open items
 
@@ -31,6 +31,7 @@ _none_
 - #19 [feature] **Modal.com backend (CPU-only, Volume, dual Groq key failover)** (done, modal) 
 - #20 [feature] **Lean Mac bridge with per-user parallel queues & keep-alive** (done, whatsapp) 
 - #21 [task] **Cleanup old local AI code & verify Modal live deployment** (done, infra) 
+- #22 [feature] **Turnkey run.command onboarding + MVP banner** (done, infra) 
 
 ## Bugs and fixes
 
@@ -65,6 +66,7 @@ _none_
 
 ## Recent changes
 
+- 2026-11-26 15:47:20: Made run.command turnkey (auto-install Node/Modal SDK, Modal login, .env wizard, interactive allowed_numbers.txt, MVP summary banner) and git-ignored personal allowed_numbers.txt (run.command,README.md,.gitignore,allowed_numbers.example.txt)
 - 2026-11-26 15:31:11: Created modern README.md and initialized git repository on branch main (README.md,.gitignore)
 - 2026-11-26 11:43:19: Prompt in run.command to discard old WhatsApp auth and show a new QR code (run.command)
 - 2026-11-26 11:31:22: Attach film poster image to booking confirmation message and verify all 5 posters (modal_backend/logic.py,src/modalClient.ts,src/index.ts,modal_backend/test_backend.py,tests/basics.test.ts)

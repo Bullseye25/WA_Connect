@@ -7,3 +7,5 @@ Booking/
 dist/
 __pycache__/
 .DS_Store
+.venv/
+allowed_numbers.txt

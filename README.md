@@ -4,6 +4,9 @@
 
 **Multi-User WhatsApp Film-Booking & Support Assistant powered by Modal.com & GroqCloud**
 
+> [!NOTE]
+> **MVP Notice:** This project is an **MVP** demonstrating how a WhatsApp CRM tool for film-ticket booking works. All showtimes, GBP (`£`) prices, and generated booking tickets (`Booking/*.txt`) are **dummy/simulated data** — no real cinema tickets are purchased.
+
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Modal](https://img.shields.io/badge/Modal.com-Serverless-00D26A?style=for-the-badge)](https://modal.com/)
@@ -47,28 +50,20 @@ flowchart LR
 ## 🚀 Quick Start
 
 ### 1. Prerequisites
-- **macOS** with **Node.js 20+** and **Python 3.9+**
-- **Modal CLI** (`modal`) authenticated (`modal token new`)
-- **GroqCloud API key(s)** from [console.groq.com](https://console.groq.com)
+- **macOS** with **Python 3.9+** (Node.js and the Modal SDK are installed automatically by `run.command` if missing)
+- A free **Modal.com** account and **GroqCloud API key(s)** from [console.groq.com](https://console.groq.com)
 
-### 2. Configure
-```bash
-cp .env.example .env
-# Add GROQ_API_KEY (and optional GROQ_API_KEY_2, TMDB_API_KEY)
-```
-Add allowed WhatsApp numbers to `allowed_numbers.txt` (one per line, with country code):
-```text
-923253661801
-```
+### 2. Launch (Zero-Config Setup)
+Clone the repo and double-click **`run.command`** (or run `./run.command` in Terminal).
 
-### 3. Launch
-Double-click **`run.command`** (or run `./run.command` in Terminal).
-
-On launch, `run.command` automatically:
-1. Prompts whether to keep your existing WhatsApp session or discard `auth/` for a **new QR code**.
-2. Syncs `.env` secrets (`wa-connect-secrets`) and `knowledge/` (`wa-connect-data`) to Modal.com.
-3. Deploys `modal_backend/app.py` and saves the live endpoint URL to `.env`.
-4. Starts the WhatsApp bridge with `caffeinate -i` so your Mac stays awake until you close the window.
+On launch, `run.command` automatically handles everything:
+1. Displays the **MVP summary** of how Raza-AI assists customers.
+2. Installs **Node.js** (`~/.local/node`) and the **Modal SDK** (`.venv`) if not already installed.
+3. Logs into your **Modal.com** account (`modal token new`) if needed.
+4. Creates `.env` from `.env.example` and asks for your **GroqCloud API key(s)** if missing.
+5. Asks for the **WhatsApp phone number(s)** (`allowed_numbers.txt`) the AI should respond to (you can add more anytime without restarting).
+6. Creates `wa-connect-secrets` & `wa-connect-data` Volume on your Modal.com account, uploads `knowledge/`, and deploys `modal_backend/app.py`.
+7. Prompts whether to keep your existing WhatsApp session or discard `auth/` for a **new QR code**, then starts the bot with `caffeinate -i`.
 
 ---
 
